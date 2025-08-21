@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adivina Qué - Escuela Normal Superior de Pasto</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Adivina Qué</h1>
+            <h2>Un Juego de la Escuela Normal Superior de Pasto</h2>
+        </header>
+
+        <!-- Sección de instrucciones -->
+        <div id="instructions-section" class="section-container">
+            <h3>Instrucciones del Juego</h3>
+            <div class="instructions-content">
+                <p><strong>Objetivo:</strong> El primer jugador que llegue a la casilla 25 gana.</p>
+                <p><strong>Reglas:</strong></p>
+                <ul>
+                    <li>Cada jugador lanza el dado en su turno y avanza el número de casillas indicado.</li>
+                    <li>Si caes en una casilla de pregunta, deberás responder correctamente para poder adivinar la ubicación secreta.</li>
+                    <li>Si caes en una casilla de penitencia, deberás cumplir la penitencia para poder adivinar.</li>
+                    <li>Si caes en una casilla de ubicación, puedes intentar adivinar la ubicación secreta.</li>
+                    <li>Las preguntas no se repetirán durante la partida.</li>
+                    <li>Si respondes incorrectamente, tendrás oportunidad de intentarlo nuevamente.</li>
+                </ul>
+                <p><strong>Respuestas a las preguntas:</strong> La cancha que queda más cerca del bosque es la cancha número 4, que efectivamente está ubicada cerca de donde se encuentra la piscina. En la biblioteca sí hay libros disponibles para consulta y estudio. Tanto el estadio como las canchas de cemento y la cancha cubierta son consideradas canchas grandes dentro de las instalaciones. Las canchas de cemento y la cancha cubierta son canchas pavimentadas. En la cafetería y el salón comedor sí se puede comer, siendo estos los espacios designados para la alimentación. En el estadio y el salón comedor ocurren eventos importantes de la institución. La biblioteca queda cerca de coordinación académica. Para la pregunta sobre qué deporte se utiliza más, la respuesta depende de la cancha elegida: en la cancha #4 se practica principalmente fútbol, en las canchas de cemento se juega baloncesto y microfútbol, en la cancha cubierta se practica voleibol y baloncesto, y en el estadio se realizan eventos deportivos múltiples. Finalmente, el bosque sí tiene animales cerca, siendo un espacio natural dentro del campus educativo.</p>
+            </div>
+            <button id="toggle-instructions-btn" class="toggle-btn">Ocultar instrucciones</button>
+        </div>
+
+        <!-- Sección de preguntas y respuestas -->
+        <div id="answers-section" class="section-container">
+            <h3>Preguntas y Respuestas</h3>
+            <p class="answers-description">Estudia estas respuestas antes de comenzar el juego:</p>
+            <div class="answers-container" id="answers-container">
+                <!-- Las preguntas y respuestas se generarán dinámicamente -->
+            </div>
+            <button id="toggle-answers-btn" class="toggle-btn">Ocultar respuestas</button>
+        </div>
+
+        <div class="game-container">
+            <div class="game-info">
+                <div class="players-container">
+                    <h3>Jugadores</h3>
+                    <div id="players-list" class="players-list">
+                        <!-- Los jugadores se agregarán dinámicamente -->
+                    </div>
+                    <div class="add-player">
+                    <input type="text" id="player-name" placeholder="Nombre del jugador">
+                    <select id="player-color">
+                        <option value="red">Rojo</option>
+                        <option value="blue">Azul</option>
+                        <option value="green">Verde</option>
+                        <option value="yellow">Amarillo</option>
+                        <option value="purple">Morado</option>
+                        <option value="orange">Naranja</option>
+                    </select>
+                    <button id="add-player-btn">Agregar Jugador</button>
+                </div>
+                <div class="player-count-options">
+                    <p>Selecciona el número de jugadores:</p>
+                    <div class="player-count-buttons">
+                        <button id="two-players-btn" class="player-count-btn">2 Jugadores</button>
+                        <button id="three-players-btn" class="player-count-btn">3 Jugadores</button>
+                        <button id="four-players-btn" class="player-count-btn">4 Jugadores</button>
+                    </div>
+                </div>
+                </div>
+
+                <div class="game-controls">
+                    <button id="start-game-btn" disabled>Iniciar Juego</button>
+                    <button id="roll-dice-btn" disabled>Tirar Dado</button>
+                    <div id="dice-result" class="dice-result">0</div>
+                </div>
+
+                <div class="game-status">
+                    <h3>Estado del Juego</h3>
+                    <p id="game-message">Agrega al menos 4 jugadores para comenzar.</p>
+                </div>
+            </div>
+
+            <div class="board-container">
+                <div id="game-board" class="game-board">
+                    <!-- El tablero se generará dinámicamente -->
+                </div>
+            </div>
+        </div>
+
+        <div id="question-modal" class="modal">
+            <div class="modal-content">
+                <h3>Pregunta</h3>
+                <p id="question-text"></p>
+                <input type="text" id="answer-input" placeholder="Tu respuesta">
+                <button id="submit-answer-btn">Responder</button>
+            </div>
+        </div>
+
+        <div id="penalty-modal" class="modal">
+            <div class="modal-content">
+                <h3>Penitencia</h3>
+                <p id="penalty-text"></p>
+                <button id="complete-penalty-btn">Completado</button>
+            </div>
+        </div>
+
+        <div id="guess-modal" class="modal">
+            <div class="modal-content">
+                <h3>¡Adivina la ubicación secreta!</h3>
+                <select id="guess-location">
+                    <option value="">Selecciona un lugar</option>
+                    <option value="biblioteca">Biblioteca</option>
+                    <option value="patio">Patio Central</option>
+                    <option value="cancha4">Cancha #4</option>
+                    <option value="estadio">Estadio</option>
+                    <option value="piscina">Piscina</option>
+                    <option value="canchasCemento">Canchas de Cemento</option>
+                    <option value="canchaCubierta">Cancha Cubierta</option>
+                    <option value="cafeteria">Cafetería</option>
+                    <option value="salonComedor">Salón Comedor</option>
+                    <option value="bosque">Bosque</option>
+                </select>
+                <button id="submit-guess-btn">Adivinar</button>
+            </div>
+        </div>
+
+        <div id="winner-modal" class="modal">
+            <div class="modal-content">
+                <h3>¡Felicidades!</h3>
+                <p id="winner-text"></p>
+                <button id="new-game-btn">Reiniciar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

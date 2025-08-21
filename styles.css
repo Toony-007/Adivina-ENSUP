@@ -1,0 +1,531 @@
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #4a6ea9 0%, #357abd 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transform: translateY(0);
+    transition: transform 0.3s ease;
+}
+
+header:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* Estilos para la sección de respuestas e instrucciones */
+.section-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.section-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.section-container h3 {
+    color: #4a6ea9;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.answers-description {
+    margin-bottom: 20px;
+    text-align: center;
+    font-style: italic;
+    color: #6c757d;
+}
+
+.instructions-content {
+    margin-bottom: 20px;
+    color: #495057;
+}
+
+.instructions-content ul {
+    padding-left: 20px;
+}
+
+.instructions-content li {
+    margin-bottom: 8px;
+}
+
+.answers-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.answer-card {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    padding: 15px;
+    border-left: 4px solid #4a6ea9;
+}
+
+.answer-card h4 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.answer-card p {
+    color: #4a6ea9;
+    font-weight: bold;
+}
+
+.toggle-btn {
+    display: block;
+    margin: 0 auto;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #4a6ea9 0%, #357abd 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(74, 110, 169, 0.3);
+}
+
+.toggle-btn:hover {
+    background: linear-gradient(135deg, #3a5a8a 0%, #2d4a73 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 110, 169, 0.4);
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: normal;
+}
+
+/* Contenedor del juego */
+.game-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.game-info {
+    flex: 1;
+    min-width: 300px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.game-info:hover {
+    transform: translateY(-2px);
+}
+
+.board-container {
+    flex: 2;
+    min-width: 500px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.board-container:hover {
+    transform: translateY(-2px);
+}
+
+/* Estilos para la sección de jugadores */
+.players-container {
+    margin-bottom: 20px;
+}
+
+.players-list {
+    margin: 15px 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.player-item {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.player-token {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.add-player {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.add-player input,
+.add-player select {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    flex: 1;
+}
+
+.add-player button,
+.game-controls button,
+.modal button {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #4a6ea9 0%, #357abd 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(74, 110, 169, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.add-player button::before,
+.game-controls button::before,
+.modal button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.add-player button:hover::before,
+.game-controls button:hover::before,
+.modal button:hover::before {
+    left: 100%;
+}
+
+.player-count-options {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.player-count-options p {
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #495057;
+}
+
+.player-count-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.player-count-btn {
+    padding: 8px 16px;
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.player-count-btn:hover {
+    background-color: #5a6268;
+}
+
+.player-count-btn.active {
+    background-color: #4a6ea9;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #3a5a8a 0%, #2d4a73 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 110, 169, 0.4);
+}
+
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+/* Estilos para los controles del juego */
+.game-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dice-result {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    border: 3px solid #4a6ea9;
+    border-radius: 15px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #4a6ea9;
+    box-shadow: 0 4px 15px rgba(74, 110, 169, 0.2);
+    transition: all 0.3s ease;
+    animation: dice-glow 2s infinite alternate;
+}
+
+@keyframes dice-glow {
+    0% { box-shadow: 0 4px 15px rgba(74, 110, 169, 0.2); }
+    100% { box-shadow: 0 6px 25px rgba(74, 110, 169, 0.4); }
+}
+
+/* Estilos para el tablero */
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1/1;
+}
+
+.board-cell {
+    background: linear-gradient(135deg, #e9ecef 0%, #f8f9fa 100%);
+    border: 2px solid #4a6ea9;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.board-cell:hover {
+    background: linear-gradient(135deg, #d1d9e6 0%, #e2e6ea 100%);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    border-color: #357abd;
+}
+
+.board-cell.question {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border-color: #28a745;
+    animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+    0% { box-shadow: 0 2px 8px rgba(40, 167, 69, 0.2); }
+    50% { box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4); }
+    100% { box-shadow: 0 2px 8px rgba(40, 167, 69, 0.2); }
+}
+
+.board-cell.penalty {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    border-color: #dc3545;
+    animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+    0% { box-shadow: 0 2px 8px rgba(220, 53, 69, 0.2); }
+    50% { box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4); }
+    100% { box-shadow: 0 2px 8px rgba(220, 53, 69, 0.2); }
+}
+
+.board-cell.location {
+    background: linear-gradient(135deg, #cce5ff 0%, #b3d9ff 100%);
+    border-color: #007bff;
+    animation: pulse-blue 2s infinite;
+}
+
+@keyframes pulse-blue {
+    0% { box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2); }
+    50% { box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4); }
+    100% { box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2); }
+}
+
+.cell-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.cell-icon {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.player-tokens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.board-token {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1px solid #333;
+}
+
+/* Estilos para los modales */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: slideIn 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #4a6ea9, #357abd, #4a6ea9);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px) scale(0.9); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.modal h3 {
+    margin-bottom: 20px;
+    color: #4a6ea9;
+}
+
+.modal p {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.modal input,
+.modal select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.modal button {
+    padding: 10px 20px;
+    font-size: 1rem;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    .game-container {
+        flex-direction: column;
+    }
+
+    .board-container {
+        order: -1;
+    }
+
+    .game-board {
+        max-width: 100%;
+    }
+
+    .cell-name {
+        font-size: 0.7rem;
+    }
+
+    .cell-icon {
+        font-size: 1rem;
+    }
+}
